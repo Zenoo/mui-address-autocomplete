@@ -108,4 +108,14 @@ return (
 );
 ```
 
+## Release package
+
+To preview the npm tarball used by Release Please:
+
+```sh
+pnpm run stage-package
+npm pack ./build/package --dry-run
 ```
+
+The build writes to `dist/`. The release workflow checks that the npm tarball
+contains the compiled JavaScript, declarations, README, and manifest at its root.

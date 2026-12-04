@@ -38,4 +38,11 @@ jobs:
           registry-url: 'https://registry.npmjs.org/'
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: npm publish
+      - run: pnpm run stage-package
+      - name: Verify and publish the npm tarball
+        run: |
+          package_dir=$(mktemp -d "$PWD/build/release.XXXXXX")
+          archive=$(npm pack ./build/package --pack-destination "$package_dir")
+          tar -xf "$package_dir/$archive" -C "$package_dir"
+          PACKAGE_ROOT="$package_dir/package" node --test test/package.test.cjs
+          npm publish "$package_dir/$archive"

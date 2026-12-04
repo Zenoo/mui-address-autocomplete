@@ -19,7 +19,7 @@
     "typecheck": "tsc",
     "test": "webpack serve --mode development",
     "test:unit": "node --test test/places.test.cjs",
-    "prepublishOnly": "pnpm run build"
+    "stage-package": "pnpm run build && node scripts/stage-package.cjs"
   },
   "repository": {
     "type": "git",
