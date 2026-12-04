@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [release-please](https://github.com/googleapis/release-please) for commit guidelines.
 
+## [3.2.1](https://github.com/Zenoo/mui-address-autocomplete/compare/v3.2.0...v3.2.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* Wrong published structure ([a3ca63a](https://github.com/Zenoo/mui-address-autocomplete/commit/a3ca63ae37cb6ed56bdd39be643bea15702ee4b2))
+
 ## [3.2.0](https://github.com/Zenoo/mui-address-autocomplete/compare/v3.1.3...v3.2.0) (2026-12-04)
 
 
