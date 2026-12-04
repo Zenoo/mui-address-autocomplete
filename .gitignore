@@ -10,6 +10,7 @@
 
 # production
 /build
+/dist2
 
 # misc
 .DS_Store

@@ -1,3 +1,1 @@
-import AddressAutocomplete from './AddressAutocomplete.tsx';
-
-export default AddressAutocomplete;
+module.exports = require('./AddressAutocomplete.js').default;

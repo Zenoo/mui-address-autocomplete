@@ -1,6 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import Component from './Component';
+import Component from './Component.js';
 
 const [body] = document.getElementsByTagName('BODY');
 const rootDiv = document.createElement('div');

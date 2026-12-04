@@ -44,6 +44,7 @@
     "no-implicit-coercion": "off",
     "no-use-before-define": "error",
     "import/no-named-default": "off",
+    "import/extensions": ["error", "ignorePackages"],
     "import/no-unresolved": "off",
     "import/order": "off",
     "jsx-a11y/anchor-is-valid": "off",

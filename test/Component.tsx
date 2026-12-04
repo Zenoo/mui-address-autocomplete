@@ -1,6 +1,8 @@
 import React from 'react';
-import { AddressAutocompleteValue } from '../dist/AddressAutocomplete';
-import AddressAutocomplete from '../src/AddressAutocomplete';
+import type { AddressAutocompleteValue } from '../dist/AddressAutocomplete.js';
+import AddressAutocomplete from '../src/AddressAutocomplete.js';
+
+declare const __DEMO_API_KEY__: string;
 
 const Component = () => {
   const [value, setValue] = React.useState<AddressAutocompleteValue | null>(null);
@@ -16,7 +18,7 @@ const Component = () => {
 
   return (
     <AddressAutocomplete
-      apiKey={process.env.API_KEY || ''}
+      apiKey={__DEMO_API_KEY__}
       fields={[]}
       label="Test"
       onChange={changeValue}

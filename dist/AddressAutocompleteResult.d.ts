@@ -1,4 +1,4 @@
-import { AutocompleteProps, AutocompleteValue, ChipTypeMap } from "@mui/material";
+/// <reference types="google.maps" />
 
 interface ResultComponent {
   long_name: string;

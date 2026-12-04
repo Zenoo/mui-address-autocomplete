@@ -11,23 +11,43 @@ A simple, straight-forward address autocomplete component for MUI.
 
 ## Installation
 ```
-npm i mui-address-autocomplete
+npm i mui-address-autocomplete @mui/material@^9.6.0 @emotion/react @emotion/styled
 ```
+
+Use React and React DOM 18 or 19. Enable Maps JavaScript API and Places API (New) in your Google Cloud project.
+
+## Development
+
+Use Node.js 24 and the pnpm version pinned in `package.json`.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm typecheck
+pnpm build
+pnpm test:unit
+pnpm test
+```
+
+`pnpm test` serves the demo at `http://localhost:3000`. Set `API_KEY=your-google-maps-browser-key` in the project-root `.env` file before starting the server. Restart the server after changing the key. Use a browser key restricted to the demo's origin.
+
+### Publishing
+
+Merging a Release Please PR triggers a build and npm publication from the release tag. In the npm package settings, register the GitHub Actions trusted publisher for owner `Zenoo`, repository `mui-address-autocomplete`, and workflow `release-please.yml`. Allow `npm publish` and leave the environment field empty. See [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/).
 
 ## Props
 ```ts
 interface AddressAutocompleteProps extends AutocompleteProps {
   apiKey?: string;
-  fields?: string[] = ['address_components', 'formatted_address'];
+  fields?: string[];
   label: string;
   renderInput?: (params: AutocompleteRenderInputParams) => React.ReactNode;
   onChange: (
     event: React.SyntheticEvent<Element, Event>,
-    value: AddressAutocompleteValue,
+    value: AddressAutocompleteValue | null,
     reason: AutocompleteChangeReason
   ) => void;
   value: AddressAutocompleteValue | null;
-  requestOptions?: Omit<google.maps.places.AutocompletionRequest, 'input'>;
+  requestOptions?: AddressAutocompleteRequestOptions;
 }
 ```
 
@@ -39,81 +59,26 @@ import AddressAutocomplete from 'mui-address-autocomplete';
 <AddressAutocomplete
   apiKey="googlePlacesApiKeyHere"
   label="Address"
-  fields={['geometry']} // fields will always contain address_components and formatted_address, no need to repeat them
+  fields={['geometry']}
   onChange={(_, value) => {
     console.log(value);
   }}
 />
 ```
 
-All of MUI's [`<Autocomplete>`](https://mui.com/api/autocomplete/) props are supported.
+The component forwards MUI's [Autocomplete props](https://mui.com/material-ui/api/autocomplete/), and manages options and selection for you. Custom `renderInput` functions receive the MUI v9 parameters, including `slotProps`.
+
+`requestOptions` accepts [Places autocomplete request options](https://developers.google.com/maps/documentation/javascript/reference/autocomplete-data#AutocompleteRequest), such as `includedRegionCodes`, `includedPrimaryTypes`, and `locationRestriction`. Existing `componentRestrictions.country`, `types`, `offset`, and location-bias options are translated. Use primary types supported by Places API (New). The component generates a session token unless you supply one.
 
 ## Result type
 
-The result contains [the fields exposed by Google Places API](https://developers.google.com/maps/documentation/places/web-service/details#Place).  
-In addition, a new field `components` is added to the result. It contains a more easily accessible version of the address components.  
-You can use it like this:
-
-```jsx
-value.components.street_number[0].long_name
-```
+`onChange` receives the selected address or `null` after clearing it. The selected value includes `place_id`, `description`, `formatted_address`, and `address_components`. Address components are also grouped by type for convenient access.
 
 ```ts
-interface AddressAutocompleteResultComponent {
-  long_name: string;
-  short_name: string;
-}
-
-interface AddressAutocompleteValue extends PlaceType, google.maps.places.PlaceResult {
-  components: {
-    administrative_area_level_1?: AddressAutocompleteResultComponent[];
-    administrative_area_level_2?: AddressAutocompleteResultComponent[];
-    administrative_area_level_3?: AddressAutocompleteResultComponent[];
-    administrative_area_level_4?: AddressAutocompleteResultComponent[];
-    administrative_area_level_5?: AddressAutocompleteResultComponent[];
-    administrative_area_level_6?: AddressAutocompleteResultComponent[];
-    administrative_area_level_7?: AddressAutocompleteResultComponent[];
-    archipelago?: AddressAutocompleteResultComponent[];
-    colloquial_area?: AddressAutocompleteResultComponent[];
-    continent?: AddressAutocompleteResultComponent[];
-    country?: AddressAutocompleteResultComponent[];
-    establishment?: AddressAutocompleteResultComponent[];
-    finance?: AddressAutocompleteResultComponent[];
-    floor?: AddressAutocompleteResultComponent[];
-    food?: AddressAutocompleteResultComponent[];
-    general_contractor?: AddressAutocompleteResultComponent[];
-    geocode?: AddressAutocompleteResultComponent[];
-    health?: AddressAutocompleteResultComponent[];
-    intersection?: AddressAutocompleteResultComponent[];
-    landmark?: AddressAutocompleteResultComponent[];
-    locality?: AddressAutocompleteResultComponent[];
-    natural_feature?: AddressAutocompleteResultComponent[];
-    neighborhood?: AddressAutocompleteResultComponent[];
-    place_of_worship?: AddressAutocompleteResultComponent[];
-    plus_code?: AddressAutocompleteResultComponent[];
-    point_of_interest?: AddressAutocompleteResultComponent[];
-    political?: AddressAutocompleteResultComponent[];
-    post_box?: AddressAutocompleteResultComponent[];
-    postal_code?: AddressAutocompleteResultComponent[];
-    postal_code_prefix?: AddressAutocompleteResultComponent[];
-    postal_code_suffix?: AddressAutocompleteResultComponent[];
-    postal_town?: AddressAutocompleteResultComponent[];
-    premise?: AddressAutocompleteResultComponent[];
-    room?: AddressAutocompleteResultComponent[];
-    route?: AddressAutocompleteResultComponent[];
-    street_address?: AddressAutocompleteResultComponent[];
-    street_number?: AddressAutocompleteResultComponent[];
-    sublocality?: AddressAutocompleteResultComponent[];
-    sublocality_level_1?: AddressAutocompleteResultComponent[];
-    sublocality_level_2?: AddressAutocompleteResultComponent[];
-    sublocality_level_3?: AddressAutocompleteResultComponent[];
-    sublocality_level_4?: AddressAutocompleteResultComponent[];
-    sublocality_level_5?: AddressAutocompleteResultComponent[];
-    subpremise?: AddressAutocompleteResultComponent[];
-    town_square?: AddressAutocompleteResultComponent[];
-  };
-}
+value?.components.street_number?.[0]?.long_name
 ```
+
+The component always requests address components and the formatted address. Add [Place fields](https://developers.google.com/maps/documentation/javascript/reference/place#Place) through `fields` and read the results from `value.place`. Common legacy fields such as `geometry` and `name` remain available when requested. Use `value.place` for details such as reviews, photos, and opening hours.
 
 ## More examples
 

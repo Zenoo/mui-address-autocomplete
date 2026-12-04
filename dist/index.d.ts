@@ -1,2 +1,2 @@
-export { default } from './AddressAutocomplete';
-export * from './AddressAutocomplete';
+export { default } from './AddressAutocomplete.js';
+export * from './AddressAutocomplete.js';

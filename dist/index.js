@@ -1,1 +1,3 @@
-export { default } from './AddressAutocomplete';
+"use strict";
+
+module.exports = require('./AddressAutocomplete.js').default;
