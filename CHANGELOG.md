@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [release-please](https://github.com/googleapis/release-please) for commit guidelines.
 
+## [3.2.0](https://github.com/Zenoo/mui-address-autocomplete/compare/v3.1.3...v3.2.0) (2026-12-04)
+
+
+### Features
+
+* Upgrade to pnpm/MUI v9. Fix vuln deps ([573d176](https://github.com/Zenoo/mui-address-autocomplete/commit/573d17637c8d35e09f88b72c3e85bf841973e552))
+
 ## [3.1.3](https://github.com/Zenoo/mui-address-autocomplete/compare/v3.1.2...v3.1.3) (2024-07-28)
 
 
